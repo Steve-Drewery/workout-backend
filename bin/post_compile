@@ -1,0 +1,15 @@
+#!/bin/bash
+# Post-compile script to ensure only opencv-python-headless is used
+# This runs after pip install completes on Heroku
+
+echo "Removing opencv-python (non-headless) if installed..."
+pip uninstall -y opencv-python 2>/dev/null || true
+
+echo "Verifying opencv-python-headless is installed..."
+python3 -c "import cv2; print(f'OpenCV version: {cv2.__version__}')" || {
+    echo "ERROR: cv2 module not available!"
+    exit 1
+}
+
+echo "Post-compile script completed successfully"
+
