@@ -1,0 +1,92 @@
+module Api
+  module V1
+    class AuthController < ApplicationController
+      include ActionController::MimeResponds
+      
+      # No authentication required for google_oauth endpoint
+      def google_oauth
+        id_token = params[:id_token]
+        
+        if id_token.blank?
+          Rails.logger.error "Google OAuth: ID token is blank"
+          return render json: { error: 'ID token is required' }, status: :bad_request
+        end
+
+        google_client_id = ENV.fetch('GOOGLE_CLIENT_ID', '')
+        if google_client_id.blank?
+          Rails.logger.error "Google OAuth: GOOGLE_CLIENT_ID is not set"
+          return render json: { error: 'Server configuration error' }, status: :internal_server_error
+        end
+
+        begin
+          # Verify the Google ID token
+          validator = GoogleIDToken::Validator.new
+          payload = validator.check(id_token, google_client_id)
+          
+          Rails.logger.info "Google OAuth: Token verified for user #{payload['email']}"
+          
+          # Find or create user
+          user = User.find_or_create_by(google_id: payload['sub']) do |u|
+            u.email = payload['email']
+            u.name = payload['name']
+            u.avatar_url = payload['picture']
+          end
+
+          # Update user info if it changed
+          user.update(
+            email: payload['email'],
+            name: payload['name'],
+            avatar_url: payload['picture']
+          )
+
+          # Generate JWT token
+          token = JwtService.encode({ user_id: user.id, email: user.email })
+
+          render json: {
+            token: token,
+            user: {
+              id: user.id,
+              email: user.email,
+              name: user.name,
+              avatar_url: user.avatar_url
+            }
+          }
+        rescue GoogleIDToken::ValidationError => e
+          Rails.logger.error "Google OAuth: Token validation failed - #{e.message}"
+          render json: { error: 'Invalid token', details: e.message }, status: :unauthorized
+        rescue => e
+          Rails.logger.error "Google OAuth: Unexpected error - #{e.class}: #{e.message}"
+          Rails.logger.error e.backtrace.join("\n")
+          render json: { error: 'Authentication failed', details: e.message }, status: :internal_server_error
+        end
+      end
+
+      def me
+        user = current_user
+        if user
+          render json: {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            avatar_url: user.avatar_url
+          }
+        else
+          render json: { error: 'Not authenticated' }, status: :unauthorized
+        end
+      end
+
+      private
+
+      def current_user
+        token = request.headers['Authorization']&.split(' ')&.last
+        return nil unless token
+
+        payload = JwtService.decode(token)
+        return nil unless payload
+
+        User.find_by(id: payload[:user_id])
+      end
+    end
+  end
+end
+

@@ -1,0 +1,31 @@
+{
+  "name": "workout-api",
+  "description": "Workout tracking API backend",
+  "repository": "https://github.com/your-username/workout",
+  "keywords": ["rails", "api", "workout"],
+  "success_url": "/up",
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/ruby"
+    },
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "addons": [
+    "heroku-postgresql:mini"
+  ],
+  "environments": {
+    "test": {
+      "scripts": {
+        "test": "bundle exec rspec"
+      }
+    }
+  }
+}
