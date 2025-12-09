@@ -8,12 +8,17 @@ echo "Removing opencv-python (non-headless) if installed..."
 python3 -m pip uninstall -y opencv-python 2>/dev/null || true
 
 echo "Reinstalling opencv-python-headless to ensure cv2 is available..."
-python3 -m pip install --no-cache-dir opencv-python-headless>=4.10.0
+python3 -m pip install --force-reinstall --no-cache-dir opencv-python-headless>=4.10.0
 
 echo "Verifying opencv-python-headless is installed and working..."
 python3 -c "import cv2; print('OpenCV version:', cv2.__version__)" || {
     echo "ERROR: cv2 module not available!"
-    exit 1
+    echo "Attempting to reinstall opencv-python-headless again..."
+    python3 -m pip install --force-reinstall --no-deps opencv-python-headless>=4.10.0
+    python3 -c "import cv2; print('OpenCV version:', cv2.__version__)" || {
+        echo "ERROR: cv2 module still not available after reinstall!"
+        exit 1
+    }
 }
 
 echo "Post-compile script completed successfully"
