@@ -75,6 +75,21 @@ module Api
         end
       end
 
+      def destroy
+        user = current_user
+        unless user
+          return render json: { error: 'Not authenticated' }, status: :unauthorized
+        end
+
+        # Delete all associated data (cascade deletes should handle this via model associations)
+        user.destroy
+
+        render json: { message: 'Account deleted successfully' }, status: :ok
+      rescue => e
+        Rails.logger.error "Account deletion failed: #{e.message}"
+        render json: { error: 'Failed to delete account', details: e.message }, status: :internal_server_error
+      end
+
       private
 
       def current_user

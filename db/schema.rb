@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2024_11_09_120000) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_11_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -73,6 +73,7 @@ ActiveRecord::Schema[8.1].define(version: 2024_11_09_120000) do
     t.datetime "updated_at", null: false
     t.string "weight_unit", default: "kg", null: false
     t.bigint "workout_day_id", null: false
+    t.index ["name"], name: "index_exercises_on_name"
     t.index ["workout_day_id", "order_position"], name: "index_exercises_on_workout_day_id_and_order_position"
     t.index ["workout_day_id"], name: "index_exercises_on_workout_day_id"
   end
@@ -111,11 +112,14 @@ ActiveRecord::Schema[8.1].define(version: 2024_11_09_120000) do
   create_table "workout_sessions", force: :cascade do |t|
     t.datetime "completed_at"
     t.datetime "created_at", null: false
+    t.integer "duration"
     t.text "notes"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.bigint "workout_day_id", null: false
     t.index ["user_id", "completed_at"], name: "index_workout_sessions_on_user_id_and_completed_at"
+    t.index ["user_id", "created_at"], name: "index_sessions_user_created"
+    t.index ["user_id", "workout_day_id", "completed_at"], name: "index_sessions_user_day_completed"
     t.index ["user_id"], name: "index_workout_sessions_on_user_id"
     t.index ["workout_day_id"], name: "index_workout_sessions_on_workout_day_id"
   end
