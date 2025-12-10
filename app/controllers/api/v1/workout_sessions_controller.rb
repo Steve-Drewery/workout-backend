@@ -113,15 +113,15 @@ module Api
           render json: serialize_session(incomplete_session, include_logs: true)
         else
           # Create a new session
-          session = current_user.workout_sessions.build(
-            workout_day: workout_day,
-            completed_at: nil
-          )
+        session = current_user.workout_sessions.build(
+          workout_day: workout_day,
+          completed_at: nil
+        )
 
-          if session.save
-            render json: serialize_session(session), status: :created
-          else
-            render json: { errors: session.errors.full_messages }, status: :unprocessable_entity
+        if session.save
+          render json: serialize_session(session), status: :created
+        else
+          render json: { errors: session.errors.full_messages }, status: :unprocessable_entity
           end
         end
       end
