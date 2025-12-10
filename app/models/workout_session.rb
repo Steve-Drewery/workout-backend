@@ -7,8 +7,12 @@ class WorkoutSession < ApplicationRecord
   before_save :calculate_duration, if: :will_save_change_to_completed_at?
 
   def calculate_duration
+    # Only set duration if the column exists (migration may not have run)
+    return unless self.class.column_names.include?('duration')
+    
     if completed_at.present? && created_at.present?
-      self.duration = (completed_at - created_at).to_i
+      # Use write_attribute to safely set the value
+      write_attribute(:duration, (completed_at - created_at).to_i)
     end
   end
 

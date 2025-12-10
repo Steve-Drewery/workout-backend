@@ -210,7 +210,11 @@ module Api
 
       def serialize_session(session, include_logs: false)
         # Calculate duration if not set (for backwards compatibility)
-        duration = session.duration
+        # Safely access duration column - it may not exist if migration hasn't run
+        duration = nil
+        if session.attributes.key?('duration')
+          duration = session.read_attribute(:duration)
+        end
         if duration.nil? && session.completed_at.present? && session.created_at.present?
           duration = (session.completed_at - session.created_at).to_i
         end
