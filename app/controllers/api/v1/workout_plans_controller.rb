@@ -1,6 +1,7 @@
 module Api
   module V1
     class WorkoutPlansController < BaseController
+      include WorkoutPlanSerializer
       def index
         plans = current_user.workout_plans.order(created_at: :desc)
         render json: plans.map { |plan| serialize_plan(plan) }
@@ -24,15 +25,16 @@ module Api
       end
 
       def upload_pdf
-        pdf_file = params[:pdf_file]
+        pdf_file = upload_pdf_params[:pdf_file]
         
         if pdf_file.blank?
           return render json: { error: 'PDF file is required' }, status: :bad_request
         end
 
         # Create a temporary workout plan
+        sanitized_name = sanitize_filename(pdf_file.original_filename)
         plan = current_user.workout_plans.build(
-          name: pdf_file.original_filename&.gsub(/\.pdf$/i, '') || 'Untitled Plan'
+          name: sanitized_name
         )
 
         if plan.save
@@ -49,10 +51,9 @@ module Api
           # Reload plan to get workout days and exercises
           plan.reload
           plan.workout_days.reset
-          plan.workout_days.each { |day| day.exercises.reset }
           
           workout_days_count = plan.workout_days.count
-          exercises_count = Exercise.where(workout_day_id: plan.workout_days.select(:id)).count
+          exercises_count = plan.workout_days.includes(:exercises).sum { |day| day.exercises.count }
           Rails.logger.info "After parsing - Plan ID: #{plan.id}, Workout Days: #{workout_days_count}, Total Exercises: #{exercises_count}"
           
           render json: {
@@ -85,10 +86,9 @@ module Api
         # Reload plan to get workout days and exercises
         plan.reload
         plan.workout_days.reset
-        plan.workout_days.each { |day| day.exercises.reset }
         
         workout_days_count = plan.workout_days.count
-        exercises_count = Exercise.where(workout_day_id: plan.workout_days.select(:id)).count
+        exercises_count = plan.workout_days.includes(:exercises).sum { |day| day.exercises.count }
         Rails.logger.info "After reparse - Plan ID: #{plan.id}, Workout Days: #{workout_days_count}, Total Exercises: #{exercises_count}"
 
         render json: {
@@ -98,16 +98,12 @@ module Api
           exercises_count: exercises_count,
           message: parse_result[:success] ? 'PDF reparsed successfully' : parse_result[:error] || 'PDF reparse failed'
         }, status: :ok
-      rescue ActiveRecord::RecordNotFound
-        render json: { error: 'Workout plan not found' }, status: :not_found
       end
 
       def destroy
         plan = current_user.workout_plans.find(params[:id])
         plan.destroy
         render json: { message: 'Workout plan deleted successfully' }, status: :ok
-      rescue ActiveRecord::RecordNotFound
-        render json: { error: 'Workout plan not found' }, status: :not_found
       end
 
       private
@@ -116,61 +112,26 @@ module Api
         params.require(:workout_plan).permit(:name, :pdf_file_url, raw_data: {})
       end
 
-      def serialize_plan(plan, include_days: false)
-        data = {
-          id: plan.id,
-          name: plan.name,
-          pdf_file_url: plan.pdf_file_url,
-          created_at: plan.created_at,
-          updated_at: plan.updated_at
-        }
-
-        if include_days
-          # Build a map of week_number to week name from raw_data
-          week_names = {}
-          if plan.raw_data && plan.raw_data['weeks'].is_a?(Array)
-            plan.raw_data['weeks'].each do |week|
-              if week['week'] && week['name']
-                week_names[week['week']] = week['name']
-              end
-            end
-          end
-
-          # Preload exercises for all days at once to avoid N+1 queries
-          workout_days = plan.workout_days
-            .includes(:exercises)
-            .order(:week_number, :day_number)
-          
-          data[:workout_days] = workout_days.map do |day|
-            {
-              id: day.id,
-              day_number: day.day_number,
-              week_number: day.week_number,
-              week_name: week_names[day.week_number],
-              exercises: day.exercises.map do |exercise|
-                {
-                  id: exercise.id,
-                  name: exercise.name,
-                  target_weight: exercise.target_weight,
-                  target_weight_min: exercise.target_weight_min,
-                  weight_unit: exercise.weight_unit,
-                  sets: exercise.sets,
-                  sets_min: exercise.sets_min,
-                  sets_max: exercise.sets_max,
-                  reps: exercise.reps,
-                  reps_min: exercise.reps_min,
-                  reps_max: exercise.reps_max,
-                  rpe: exercise.rpe,
-                  notes: exercise.notes,
-                  order_position: exercise.order_position
-                }
-              end
-            }
-          end
-        end
-
-        data
+      def upload_pdf_params
+        params.permit(:pdf_file)
       end
+
+      def sanitize_filename(filename)
+        return 'Untitled Plan' if filename.blank?
+
+        # Remove path components to prevent directory traversal
+        basename = File.basename(filename)
+        # Remove PDF extension (case insensitive)
+        name = basename.gsub(/\.pdf$/i, '')
+        # Remove any remaining special characters that could be problematic
+        # Keep alphanumeric, spaces, hyphens, underscores, and dots
+        name = name.gsub(/[^a-zA-Z0-9\s\-_\.]/, '')
+        # Trim whitespace and limit length
+        name = name.strip[0, 255]
+        # Return sanitized name or default if empty
+        name.present? ? name : 'Untitled Plan'
+      end
+
     end
   end
 end

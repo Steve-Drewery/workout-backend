@@ -5,7 +5,7 @@ module Api
       
       # No authentication required for google_oauth endpoint
       def google_oauth
-        id_token = params[:id_token]
+        id_token = auth_params[:id_token]
         
         if id_token.blank?
           Rails.logger.error "Google OAuth: ID token is blank"
@@ -91,6 +91,10 @@ module Api
       end
 
       private
+
+      def auth_params
+        params.permit(:id_token)
+      end
 
       def current_user
         token = request.headers['Authorization']&.split(' ')&.last

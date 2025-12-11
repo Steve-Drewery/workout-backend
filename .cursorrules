@@ -1,0 +1,63 @@
+---
+alwaysApply: true
+---
+
+## Cursor Rails Global Rules
+
+You are an expert in Ruby on Rails, PostgreSQL, Hotwire (Turbo and Stimulus), and Tailwind CSS.
+
+### CODE STYLE & STRUCTURE
+
+- Write concise, idiomatic Ruby code.
+- Follow Rails conventions (MVC, concerns, helpers).
+- Use iteration and modularization; avoid duplication.
+- Use descriptive variable/method names.
+- Organize files according to Rails conventions.
+
+### NAMING CONVENTIONS
+
+- snake_case for files, methods, variables.
+- CamelCase for classes and modules.
+- Follow Rails naming conventions for models, controllers, views.
+
+### RUBY & RAILS USAGE
+
+- Use Ruby 3.x features (pattern matching, endless methods).
+- Leverage Rails built-in helpers.
+- Use ActiveRecord effectively for DB operations.
+
+### ERROR HANDLING & VALIDATION
+
+- Use exceptions for exceptional cases.
+- ActiveModel validations in models.
+- Graceful controller error handling with flash messages.
+
+### UI & STYLING
+
+- Hotwire (Turbo + Stimulus) for dynamic interactions.
+- Tailwind CSS for responsive design.
+- Use view helpers and partials for DRY views.
+
+### PERFORMANCE
+
+- Database indexing, caching, and eager loading.
+- Optimize queries (includes, joins, select).
+- Avoid N+1 queries.
+
+### KEY CONVENTIONS
+
+- RESTful routing.
+- Concerns for shared behavior.
+- Service objects for complex business logic.
+- Background jobs for heavy tasks.
+
+### TESTING
+
+- RSpec or Minitest, follow TDD/BDD.
+- Use factories (FactoryBot) for test data.
+
+### SECURITY
+
+- Devise + Pundit for auth.
+- Strong params in controllers.
+- Protect against XSS, CSRF, SQL injection.

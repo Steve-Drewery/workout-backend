@@ -25,17 +25,18 @@ Rails.application.routes.draw do
         collection do
           get 'check_existing', to: 'workout_sessions#check_existing'
         end
-        member do
-          post 'log_exercise', to: 'workout_sessions#log_exercise', as: 'log_exercise'
-          delete 'exercise_logs/:log_id', to: 'workout_sessions#delete_log', as: 'delete_log'
-        end
+        resources :exercise_logs, only: [:create, :destroy]
       end
 
-      get 'progress/exercise/:exercise_id', to: 'progress#exercise_progress'
-      get 'progress/overall', to: 'progress#overall_progress'
-      get 'progress/pr', to: 'progress#pr_progress'
-      get 'progress/logged_exercises', to: 'progress#logged_exercises'
-      get 'progress/statistics', to: 'progress#statistics'
+      resources :progress, only: [] do
+        collection do
+          get 'exercise/:exercise_id', to: 'progress#exercise_progress', as: 'exercise'
+          get 'overall', to: 'progress#overall_progress'
+          get 'pr', to: 'progress#pr_progress'
+          get 'logged_exercises', to: 'progress#logged_exercises'
+          get 'statistics', to: 'progress#statistics'
+        end
+      end
     end
   end
 end

@@ -1,0 +1,9 @@
+{
+    "instructions": [
+      "Always follow Rails conventions and best practices.",
+      "Respect Hotwire patterns (Turbo/Stimulus) for interactivity.",
+      "Optimize ActiveRecord queries and avoid N+1 problems.",
+      "Write idiomatic, maintainable Ruby and Rails code."
+    ]
+  }
+  
