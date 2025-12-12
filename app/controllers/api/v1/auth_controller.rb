@@ -77,7 +77,8 @@ module Api
             id: user.id,
             email: user.email,
             name: user.name,
-            avatar_url: user.avatar_url
+            avatar_url: user.avatar_url,
+            current_plan_id: user.current_plan_id
           }
         else
           render json: { error: 'Not authenticated' }, status: :unauthorized

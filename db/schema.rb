@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_12_000000) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_12_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -90,10 +90,12 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_12_000000) do
   create_table "users", force: :cascade do |t|
     t.string "avatar_url"
     t.datetime "created_at", null: false
+    t.bigint "current_plan_id"
     t.string "email", null: false
     t.string "google_id", null: false
     t.string "name", null: false
     t.datetime "updated_at", null: false
+    t.index ["current_plan_id"], name: "index_users_on_current_plan_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["google_id"], name: "index_users_on_google_id", unique: true
   end
@@ -139,6 +141,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_12_000000) do
   add_foreign_key "exercise_logs", "workout_sessions"
   add_foreign_key "exercises", "workout_days"
   add_foreign_key "suggestions", "users"
+  add_foreign_key "users", "workout_plans", column: "current_plan_id"
   add_foreign_key "workout_days", "workout_plans"
   add_foreign_key "workout_plans", "users"
   add_foreign_key "workout_sessions", "users"

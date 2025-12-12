@@ -14,10 +14,10 @@ class ApplicationController < ActionController::API
 
   def unprocessable_entity(exception)
     if Rails.env.production?
-      render json: { 
-        error: "Validation failed", 
-        errors: exception.record.errors.full_messages 
-      }, status: :unprocessable_entity
+    render json: { 
+      error: "Validation failed", 
+      errors: exception.record.errors.full_messages 
+    }, status: :unprocessable_entity
     else
       render json: { 
         error: "Validation failed", 

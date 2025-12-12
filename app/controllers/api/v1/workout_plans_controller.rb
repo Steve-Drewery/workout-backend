@@ -24,6 +24,20 @@ module Api
         end
       end
 
+      def update
+        plan = current_user.workout_plans.find(params[:id])
+        
+        unless plan_editable?(plan)
+          return render json: { error: 'This workout plan cannot be edited because it was imported from a PDF' }, status: :forbidden
+        end
+        
+        if plan.update(workout_plan_params)
+          render json: serialize_plan(plan), status: :ok
+        else
+          render json: { errors: plan.errors.full_messages }, status: :unprocessable_entity
+        end
+      end
+
       def upload_pdf
         pdf_file = upload_pdf_params[:pdf_file]
         
@@ -117,6 +131,12 @@ module Api
         render json: { message: 'Workout plan deleted successfully' }, status: :ok
       end
 
+      def set_current
+        plan = current_user.workout_plans.find(params[:id])
+        current_user.update(current_plan: plan)
+        render json: { message: 'Current plan updated successfully', plan_id: plan.id }, status: :ok
+      end
+
       private
 
       def workout_plan_params
@@ -141,6 +161,10 @@ module Api
         name = name.strip[0, 255]
         # Return sanitized name or default if empty
         name.present? ? name : 'Untitled Plan'
+      end
+
+      def plan_editable?(plan)
+        plan.pdf_file_url.blank?
       end
 
     end

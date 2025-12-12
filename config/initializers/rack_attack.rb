@@ -36,13 +36,12 @@ class Rack::Attack
   end
 
   # Custom response for throttled requests
-  self.throttled_response = lambda do |env|
-    match_data = env['rack.attack.match_data']
+  self.throttled_responder = lambda do |request|
+    match_data = request.env['rack.attack.match_data']
     now = match_data[:epoch_time]
     
     # Log rate limit hit for security monitoring (if SecurityLogger is available)
     begin
-      request = ActionDispatch::Request.new(env)
       SecurityLogger.log_rate_limit_hit(request.remote_ip, request) if defined?(SecurityLogger)
     rescue => e
       # Don't fail if logging fails

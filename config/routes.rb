@@ -12,12 +12,16 @@ Rails.application.routes.draw do
       get 'auth/me', to: 'auth#me'
       delete 'auth/account', to: 'auth#destroy'
       
-      resources :workout_plans, only: [:index, :show, :create, :destroy] do
+      resources :workout_plans, only: [:index, :show, :create, :update, :destroy] do
         collection do
           post 'upload_pdf', to: 'workout_plans#upload_pdf'
         end
         member do
           post 'reparse_pdf', to: 'workout_plans#reparse_pdf'
+          post 'set_current', to: 'workout_plans#set_current'
+        end
+        resources :workout_days, only: [:create, :update, :destroy] do
+          resources :exercises, only: [:create, :update, :destroy]
         end
       end
 
