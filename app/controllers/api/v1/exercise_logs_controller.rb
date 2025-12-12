@@ -7,7 +7,8 @@ module Api
       def create
         # Handle exercise_id from either top-level params or nested exercise_log hash
         exercise_id = params[:exercise_id] || params[:exercise_log]&.dig(:exercise_id)
-        exercise = Exercise.find(exercise_id)
+        exercise = find_user_exercise(exercise_id)
+        return unless exercise
 
         log = @workout_session.exercise_logs.build(
           exercise: exercise,
@@ -54,6 +55,25 @@ module Api
         filtered_params = log_params.except(:workout_session_id, :controller, :action, :exercise_log, :exercise_id)
         
         filtered_params.permit(:set_number, :reps_completed, :weight_used, :rpe_used)
+      end
+
+      def find_user_exercise(exercise_id)
+        exercise = Exercise.joins(workout_day: { workout_plan: :user })
+          .where(id: exercise_id, workout_days: { workout_plans: { user_id: current_user.id } })
+          .first
+        
+        unless exercise
+          SecurityLogger.log_authorization_failure(
+            current_user.id,
+            'Exercise',
+            'access',
+            request
+          )
+          render json: { error: 'Exercise not found or access denied' }, status: :not_found
+          return nil
+        end
+        
+        exercise
       end
     end
   end

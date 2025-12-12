@@ -2,7 +2,8 @@ class Exercise < ApplicationRecord
   belongs_to :workout_day
   has_many :exercise_logs, dependent: :destroy
 
-  validates :name, presence: true
+  validates :name, presence: true, length: { maximum: 255 }
+  validates :notes, length: { maximum: 5000 }, allow_nil: true
   validates :sets, presence: true, numericality: { greater_than: 0 }
   validates :reps, presence: true, numericality: { greater_than: 0 }
   validates :order_position, presence: true

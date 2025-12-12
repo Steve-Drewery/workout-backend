@@ -19,9 +19,9 @@ module Api
           sessions = sessions.where.not(completed_at: nil).order(completed_at: :desc)
         end
         
-        # Pagination
-        page = params[:page]&.to_i || 1
-        per_page = [params[:per_page]&.to_i || 20, 100].min  # Max 100 per page
+        # Pagination with validation
+        page = [params[:page]&.to_i || 1, 1].max  # Ensure page is at least 1
+        per_page = [[params[:per_page]&.to_i || 20, 1].max, 100].min  # Between 1 and 100
         
         total_count = sessions.count
         sessions = sessions.offset((page - 1) * per_page).limit(per_page)
@@ -45,7 +45,8 @@ module Api
       end
 
       def check_existing
-        workout_day = WorkoutDay.find(params[:workout_day_id])
+        workout_day = find_user_workout_day(params[:workout_day_id])
+        return unless workout_day
         
         # Check for completed session first (takes priority)
         completed_session = current_user.workout_sessions
@@ -76,7 +77,8 @@ module Api
       end
 
       def create
-        workout_day = WorkoutDay.find(params[:workout_day_id])
+        workout_day = find_user_workout_day(params[:workout_day_id])
+        return unless workout_day
         
         # Check for existing sessions
         incomplete_session = current_user.workout_sessions
@@ -173,6 +175,25 @@ module Api
 
       def session_params
         params.require(:workout_session).permit(:notes, :completed_at)
+      end
+
+      def find_user_workout_day(workout_day_id)
+        workout_day = WorkoutDay.joins(workout_plan: :user)
+          .where(id: workout_day_id, workout_plans: { user_id: current_user.id })
+          .first
+        
+        unless workout_day
+          SecurityLogger.log_authorization_failure(
+            current_user.id,
+            'WorkoutDay',
+            'access',
+            request
+          )
+          render json: { error: 'Workout day not found or access denied' }, status: :not_found
+          return nil
+        end
+        
+        workout_day
       end
 
     end

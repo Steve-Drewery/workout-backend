@@ -31,6 +31,17 @@ module Api
           return render json: { error: 'PDF file is required' }, status: :bad_request
         end
 
+        # Server-side file validation
+        unless pdf_file.content_type == 'application/pdf'
+          return render json: { error: 'Invalid file type. Only PDF files are allowed.' }, status: :bad_request
+        end
+
+        # Limit file size to 10MB
+        max_size = 10.megabytes
+        if pdf_file.size > max_size
+          return render json: { error: "File size exceeds maximum allowed size of #{max_size / 1.megabyte}MB" }, status: :bad_request
+        end
+
         # Create a temporary workout plan
         sanitized_name = sanitize_filename(pdf_file.original_filename)
         plan = current_user.workout_plans.build(

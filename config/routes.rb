@@ -37,6 +37,8 @@ Rails.application.routes.draw do
           get 'statistics', to: 'progress#statistics'
         end
       end
+
+      resources :suggestions, only: [:index, :create]
     end
   end
 end

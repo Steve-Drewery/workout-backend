@@ -4,6 +4,7 @@ class WorkoutSession < ApplicationRecord
   has_many :exercise_logs, dependent: :destroy
 
   validates :duration, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :notes, length: { maximum: 5000 }, allow_nil: true
   validate :workout_day_belongs_to_user_plan
   validate :completed_at_not_in_future
 

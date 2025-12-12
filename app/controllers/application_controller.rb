@@ -8,17 +8,27 @@ class ApplicationController < ActionController::API
   private
 
   def not_found(exception)
-    render json: { error: exception.message }, status: :not_found
+    error_message = Rails.env.production? ? 'Resource not found' : exception.message
+    render json: { error: error_message }, status: :not_found
   end
 
   def unprocessable_entity(exception)
-    render json: { 
-      error: "Validation failed", 
-      errors: exception.record.errors.full_messages 
-    }, status: :unprocessable_entity
+    if Rails.env.production?
+      render json: { 
+        error: "Validation failed", 
+        errors: exception.record.errors.full_messages 
+      }, status: :unprocessable_entity
+    else
+      render json: { 
+        error: "Validation failed", 
+        errors: exception.record.errors.full_messages,
+        details: exception.message
+      }, status: :unprocessable_entity
+    end
   end
 
   def bad_request(exception)
-    render json: { error: exception.message }, status: :bad_request
+    error_message = Rails.env.production? ? 'Invalid request' : exception.message
+    render json: { error: error_message }, status: :bad_request
   end
 end

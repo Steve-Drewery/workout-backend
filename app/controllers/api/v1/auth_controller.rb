@@ -23,7 +23,8 @@ module Api
           validator = GoogleIDToken::Validator.new
           payload = validator.check(id_token, google_client_id)
           
-          Rails.logger.info "Google OAuth: Token verified for user #{payload['email']}"
+          # Log authentication without exposing email (privacy/GDPR compliance)
+          Rails.logger.info "Google OAuth: Token verified for user ID #{payload['sub']}"
           
           # Find or create user
           user = User.find_or_create_by(google_id: payload['sub']) do |u|
@@ -53,11 +54,19 @@ module Api
           }
         rescue GoogleIDToken::ValidationError => e
           Rails.logger.error "Google OAuth: Token validation failed - #{e.message}"
-          render json: { error: 'Invalid token', details: e.message }, status: :unauthorized
+          # Don't expose error details in production
+          error_response = Rails.env.production? ? 
+            { error: 'Invalid token' } : 
+            { error: 'Invalid token', details: e.message }
+          render json: error_response, status: :unauthorized
         rescue => e
           Rails.logger.error "Google OAuth: Unexpected error - #{e.class}: #{e.message}"
           Rails.logger.error e.backtrace.join("\n")
-          render json: { error: 'Authentication failed', details: e.message }, status: :internal_server_error
+          # Don't expose error details in production
+          error_response = Rails.env.production? ? 
+            { error: 'Authentication failed' } : 
+            { error: 'Authentication failed', details: e.message }
+          render json: error_response, status: :internal_server_error
         end
       end
 
