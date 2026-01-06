@@ -1,4 +1,4 @@
-require_relative '../../../services/openai_service'
+require_relative '../../../services/open_ai_service'
 require_relative '../../../services/workout_plan_parser/progress_tracker'
 
 module Api
