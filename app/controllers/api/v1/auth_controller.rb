@@ -49,7 +49,8 @@ module Api
               id: user.id,
               email: user.email,
               name: user.name,
-              avatar_url: user.avatar_url
+              avatar_url: user.avatar_url,
+              role: user.role
             }
           }
         rescue GoogleIDToken::ValidationError => e
@@ -78,7 +79,8 @@ module Api
             email: user.email,
             name: user.name,
             avatar_url: user.avatar_url,
-            current_plan_id: user.current_plan_id
+            current_plan_id: user.current_plan_id,
+            role: user.role
           }
         else
           render json: { error: 'Not authenticated' }, status: :unauthorized

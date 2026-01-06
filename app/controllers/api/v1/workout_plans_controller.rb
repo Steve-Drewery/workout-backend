@@ -137,30 +137,61 @@ module Api
         render json: { message: 'Current plan updated successfully', plan_id: plan.id }, status: :ok
       end
 
-      private
+      def create_with_chat
+        plan_data = params[:plan_data]
+        plan_name = params[:name] || 'ChatGPT Workout Plan'
 
-      def workout_plan_params
-        params.require(:workout_plan).permit(:name, :pdf_file_url, raw_data: {})
-      end
+        unless plan_data && plan_data[:weeks]
+          render json: { error: 'Invalid plan data structure' }, status: :bad_request
+          return
+        end
 
-      def upload_pdf_params
-        params.permit(:pdf_file)
-      end
+        plan = current_user.workout_plans.build(name: plan_name)
+        
+        if plan.save
+          # Create workout days and exercises from ChatGPT data
+          plan_data[:weeks].each do |week_data|
+            week_data[:days]&.each do |day_data|
+              workout_day = plan.workout_days.create!(
+                week_number: week_data[:week_number],
+                day_number: day_data[:day_number]
+              )
 
-      def sanitize_filename(filename)
-        return 'Untitled Plan' if filename.blank?
+              day_data[:exercises]&.each_with_index do |exercise_data, index|
+                # If RIR is present, convert to RPE for database storage (DB only has RPE column)
+                # Formula: RPE = 10 - RIR
+                rpe_value = if exercise_data[:rpe]
+                  exercise_data[:rpe]
+                elsif exercise_data[:rir]
+                  # Convert RIR to RPE: RPE ≈ 10 - RIR
+                  (10 - exercise_data[:rir].to_f).clamp(1, 10).round
+                else
+                  nil
+                end
+                
+                workout_day.exercises.create!(
+                  name: exercise_data[:name],
+                  sets: exercise_data[:sets] || exercise_data[:sets_max] || 1,
+                  sets_min: exercise_data[:sets_min] || exercise_data[:sets],
+                  sets_max: exercise_data[:sets_max] || exercise_data[:sets],
+                  reps: exercise_data[:reps] || exercise_data[:reps_max] || 1,
+                  reps_min: exercise_data[:reps_min] || exercise_data[:reps],
+                  reps_max: exercise_data[:reps_max] || exercise_data[:reps],
+                  target_weight: exercise_data[:target_weight] || exercise_data[:target_weight_max],
+                  target_weight_min: exercise_data[:target_weight_min] || exercise_data[:target_weight],
+                  weight_unit: exercise_data[:weight_unit] || 'kg',
+                  rpe: rpe_value,
+                  notes: exercise_data[:notes],
+                  order_position: index + 1
+                )
+              end
+            end
+          end
 
-        # Remove path components to prevent directory traversal
-        basename = File.basename(filename)
-        # Remove PDF extension (case insensitive)
-        name = basename.gsub(/\.pdf$/i, '')
-        # Remove any remaining special characters that could be problematic
-        # Keep alphanumeric, spaces, hyphens, underscores, and dots
-        name = name.gsub(/[^a-zA-Z0-9\s\-_\.]/, '')
-        # Trim whitespace and limit length
-        name = name.strip[0, 255]
-        # Return sanitized name or default if empty
-        name.present? ? name : 'Untitled Plan'
+          render json: serialize_plan(plan, include_days: true), status: :created
+        else
+          render json: { errors: plan.errors.full_messages }, status: :unprocessable_entity
+        end
       end
 
       def plan_editable?(plan)

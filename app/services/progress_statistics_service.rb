@@ -9,6 +9,8 @@ class ProgressStatisticsService
 
   def call
     {
+      total_workouts: total_workouts,
+      total_volume: total_volume,
       this_year_workouts: this_year_workouts,
       this_year_volume: this_year_volume,
       year_workouts_difference: year_workouts_difference,
@@ -30,6 +32,14 @@ class ProgressStatisticsService
 
   def now
     @now ||= Time.current
+  end
+
+  def total_workouts
+    sessions.count
+  end
+
+  def total_volume
+    calculate_volume(sessions)
   end
 
   def this_year_sessions
