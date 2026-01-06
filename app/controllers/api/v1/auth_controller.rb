@@ -58,8 +58,14 @@ module Api
           user.name = name
           user.avatar_url = payload['picture'] if payload['picture'].present?
           
-          # Ensure role is set (should have default, but be explicit)
-          user.role ||= 'user'
+          # Ensure role is set (use attribute accessor that handles missing columns)
+          if user.has_attribute?(:role)
+            user.role ||= 'user'
+          else
+            # Role column doesn't exist - this is a schema issue, migration needs to run
+            Rails.logger.error "Google OAuth: Role column missing from users table - migration needs to be run"
+            return render json: { error: 'Server configuration error' }, status: :internal_server_error
+          end
           
           # Validate before saving to get better error messages
           unless user.valid?
