@@ -43,28 +43,57 @@ module Api
           # Find or create user by google_id
           user = User.find_or_initialize_by(google_id: payload['sub'])
           
-          # Check for email conflict if user exists with different google_id
-          if user.persisted? && user.email != email
-            existing_user = User.find_by(email: email)
-            if existing_user && existing_user.id != user.id
-              Rails.logger.error "Google OAuth: Email conflict - email #{email} already exists for different user"
-              return render json: { error: 'Email already in use' }, status: :conflict
-            end
+          # Check for email conflict - if email is already taken by a different user
+          existing_user_by_email = User.find_by(email: email)
+          if existing_user_by_email && existing_user_by_email.id != user.id
+            Rails.logger.error "Google OAuth: Email conflict - email #{email} already exists for user ID #{existing_user_by_email.id} (current user ID: #{user.id || 'new'})"
+            return render json: { error: 'Email already in use' }, status: :conflict
           end
+          
+          # Log user state before update
+          Rails.logger.info "Google OAuth: User state - persisted: #{user.persisted?}, id: #{user.id}, current email: #{user.email}, new email: #{email}"
           
           # Update or set user attributes
           user.email = email
           user.name = name
           user.avatar_url = payload['picture'] if payload['picture'].present?
           
-          # Save user (will create if new, update if existing)
-          unless user.save
-            Rails.logger.error "Google OAuth: Failed to save user - #{user.errors.full_messages.join(', ')}"
+          # Ensure role is set (should have default, but be explicit)
+          user.role ||= 'user'
+          
+          # Validate before saving to get better error messages
+          unless user.valid?
+            Rails.logger.error "Google OAuth: User validation failed - #{user.errors.full_messages.join(', ')}"
+            Rails.logger.error "Google OAuth: User attributes - email: #{user.email}, name: #{user.name}, google_id: #{user.google_id}, role: #{user.role}, persisted: #{user.persisted?}"
             return render json: { 
               error: 'Failed to create/update user', 
               details: user.errors.full_messages 
             }, status: :unprocessable_entity
           end
+          
+          # Save user (will create if new, update if existing)
+          begin
+            user.save!
+          rescue ActiveRecord::RecordInvalid => e
+            Rails.logger.error "Google OAuth: Record invalid - #{e.message}"
+            Rails.logger.error "Google OAuth: User errors - #{user.errors.full_messages.join(', ')}"
+            return render json: { 
+              error: 'Failed to create/update user', 
+              details: user.errors.full_messages 
+            }, status: :unprocessable_entity
+          rescue ActiveRecord::RecordNotUnique => e
+            Rails.logger.error "Google OAuth: Record not unique - #{e.message}"
+            # Check which unique constraint was violated
+            if e.message.include?('email')
+              return render json: { error: 'Email already in use' }, status: :conflict
+            elsif e.message.include?('google_id')
+              return render json: { error: 'Google ID already in use' }, status: :conflict
+            else
+              return render json: { error: 'Duplicate record' }, status: :conflict
+            end
+          end
+          
+          Rails.logger.info "Google OAuth: User saved successfully - ID: #{user.id}, Email: #{user.email}"
 
           # Generate JWT token
           token = JwtService.encode({ user_id: user.id, email: user.email })
