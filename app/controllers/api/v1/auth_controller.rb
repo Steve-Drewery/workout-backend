@@ -26,19 +26,45 @@ module Api
           # Log authentication without exposing email (privacy/GDPR compliance)
           Rails.logger.info "Google OAuth: Token verified for user ID #{payload['sub']}"
           
-          # Find or create user
-          user = User.find_or_create_by(google_id: payload['sub']) do |u|
-            u.email = payload['email']
-            u.name = payload['name']
-            u.avatar_url = payload['picture']
+          # Validate required payload fields
+          email = payload['email']&.strip
+          name = payload['name']&.strip
+          
+          if email.blank?
+            Rails.logger.error "Google OAuth: Email is missing from token payload"
+            return render json: { error: 'Email is required' }, status: :bad_request
           end
-
-          # Update user info if it changed
-          user.update(
-            email: payload['email'],
-            name: payload['name'],
-            avatar_url: payload['picture']
-          )
+          
+          if name.blank?
+            Rails.logger.error "Google OAuth: Name is missing from token payload"
+            return render json: { error: 'Name is required' }, status: :bad_request
+          end
+          
+          # Find or create user by google_id
+          user = User.find_or_initialize_by(google_id: payload['sub'])
+          
+          # Check for email conflict if user exists with different google_id
+          if user.persisted? && user.email != email
+            existing_user = User.find_by(email: email)
+            if existing_user && existing_user.id != user.id
+              Rails.logger.error "Google OAuth: Email conflict - email #{email} already exists for different user"
+              return render json: { error: 'Email already in use' }, status: :conflict
+            end
+          end
+          
+          # Update or set user attributes
+          user.email = email
+          user.name = name
+          user.avatar_url = payload['picture'] if payload['picture'].present?
+          
+          # Save user (will create if new, update if existing)
+          unless user.save
+            Rails.logger.error "Google OAuth: Failed to save user - #{user.errors.full_messages.join(', ')}"
+            return render json: { 
+              error: 'Failed to create/update user', 
+              details: user.errors.full_messages 
+            }, status: :unprocessable_entity
+          end
 
           # Generate JWT token
           token = JwtService.encode({ user_id: user.id, email: user.email })
