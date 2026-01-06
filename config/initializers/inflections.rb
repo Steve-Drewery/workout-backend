@@ -14,3 +14,8 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+# Add "AI" as an acronym so that open_ai_service.rb maps to OpenAIService
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+  inflect.acronym "AI"
+end
