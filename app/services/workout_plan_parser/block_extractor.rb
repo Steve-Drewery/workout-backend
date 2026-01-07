@@ -15,6 +15,18 @@ module WorkoutPlanParser
       - Keep values exactly as written
       - Output JSON only
 
+      IMPORTANT - Column Order (left to right):
+      1. Exercise Name
+      2. Weight (e.g., "50 to 52.5", "60kg", "null" if empty)
+      3. Sets (e.g., "1", "2 to 3", "null" if empty)
+      4. Reps (e.g., "8", "10 to 12", "null" if empty)
+      5. RPE or RIR (e.g., "8", "2", "1.5", "null" if empty) - This is a NUMBER, NOT a weight
+      6. Notes (any text after the RPE/RIR column)
+
+      CRITICAL: Weight column contains weight values (numbers with units like "kg" or ranges like "50 to 52.5").
+      RIR/RPE column contains intensity values (single numbers like "2", "1.5", "8", "9.5").
+      Do NOT confuse RIR/RPE values with weight values. If a number appears in the RIR/RPE column, it goes in "rir", NOT in "weight".
+
       Format:
       {
         "blocks": [
@@ -333,18 +345,52 @@ module WorkoutPlanParser
         else
           [notes_value.to_s]
         end
-
+    
+        # Extract weight and RIR, with validation to prevent RIR being mistaken for weight
+        weight_raw = r["weight"] || r[:weight]
+        rir_raw = r["rir"] || r[:rir]
+        
+        # Validation: If weight looks like a single number without units and RIR is missing,
+        # it might be that RIR was put in the weight field
+        if weight_raw.present? && rir_raw.blank?
+          weight_str = weight_raw.to_s.strip
+          # Check if weight is just a number (likely RIR misidentified as weight)
+          if weight_str.match?(/^\d+(?:\.\d+)?$/) && !weight_str.match?(/kg|lbs|lb/i)
+            # This might actually be RIR, check if it's a reasonable RIR value (0-10)
+            possible_rir = weight_str.to_f
+            if possible_rir >= 0 && possible_rir <= 10
+              # Swap: this is likely RIR, not weight
+              rir_raw = weight_str
+              weight_raw = nil
+              Rails.logger.warn "WorkoutPlanParser::BlockExtractor: Swapped weight and RIR for exercise #{r['exercise'] || r[:exercise]}: weight=#{weight_raw}, rir=#{rir_raw}"
+            end
+          end
+        end
+        
+        # Validation: If weight contains what looks like RIR (single number 0-10) and RIR is also present,
+        # prefer the RIR value and clear weight if it's just the RIR number
+        if weight_raw.present? && rir_raw.present?
+          weight_str = weight_raw.to_s.strip
+          rir_str = rir_raw.to_s.strip
+          
+          # If weight is just a number matching RIR, it's likely a duplicate
+          if weight_str == rir_str && weight_str.match?(/^\d+(?:\.\d+)?$/)
+            weight_raw = nil
+            Rails.logger.warn "WorkoutPlanParser::BlockExtractor: Removed duplicate RIR from weight field for exercise #{r['exercise'] || r[:exercise]}"
+          end
+        end
+    
         {
-          name: r["exercise"],
-          sets: r["sets"]&.to_i,
-          reps: r["reps"],
-          weight: {
-            raw: r["weight"],
-            unit: r["weight"]&.match?(/kg|lbs/i) ? r["weight"][/(kg|lbs)/i] : nil
-          },
-          rir: r["rir"]&.to_f,
-          rpe: nil,
-          notes: notes_array
+        name: r["exercise"] || r[:exercise],
+        sets: r["sets"] || r[:sets],
+        reps: r["reps"] || r[:reps],
+        weight: {
+          raw: weight_raw,
+          unit: weight_raw&.match?(/kg|lbs/i) ? weight_raw[/(kg|lbs)/i] : nil
+        },
+        rir: rir_raw&.to_f,
+        rpe: nil,
+        notes: notes_array
         }
       end
     end

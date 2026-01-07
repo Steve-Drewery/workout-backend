@@ -123,37 +123,83 @@ module WorkoutPlanParser
       
       ex1_names == ex2_names && ex1_names.size == ex2_names.size
     end
-
+    
     def detect_weeks(day_groups, training_days)
       # Detect week boundaries by finding repeated patterns
       # If days repeat in a pattern (e.g., 4 days then repeat), that's the week length
       week_length = detect_week_length(training_days, day_groups)
       
-      Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length: #{week_length} days"
+      # Identify deload days upfront
+      deload_day_indices = []
+      training_days.each_with_index do |day, index|
+        is_deload = day[:is_deload] || day['is_deload'] || false
+        deload_day_indices << index if is_deload
+      end
       
+      first_deload_index = deload_day_indices.first
+      last_deload_index = deload_day_indices.last
+      
+      # Build weeks array
       weeks = []
       week_number = 1
+      day_counter = 0
+      in_deload_week = false
       
       training_days.each_with_index do |day, index|
-        day_number = (index % week_length) + 1
-        
-        if day_number == 1 && index > 0
-          week_number += 1
-        end
-        
-        week = weeks.find { |w| w[:week_number] == week_number }
-        
-        unless week
-          week = { week_number: week_number, days: [], is_deload: false }
-          weeks << week
-        end
-        
-        # Check if this day is from a deload block
         is_deload_day = day[:is_deload] || day['is_deload'] || false
-        week[:is_deload] = true if is_deload_day
         
-        # Handle both symbol and string keys
+        # Skip days with no exercises (e.g., empty deload headers)
         exercises = day[:exercises] || day['exercises'] || []
+        if exercises.empty?
+          Rails.logger.warn "WorkoutPlanParser::Assembler: Skipping day at index #{index} - no exercises found (type: #{is_deload_day ? 'deload' : 'training_day'})"
+          next
+        end
+        
+        should_start_new_week = false
+        
+        # Start deload week when we hit the first deload day
+        if first_deload_index && index == first_deload_index && !in_deload_week
+          should_start_new_week = true
+          in_deload_week = true
+          day_counter = 0
+        # End deload week when we're past the last deload day
+        elsif in_deload_week && last_deload_index && index > last_deload_index
+          should_start_new_week = true
+          in_deload_week = false
+          day_counter = 0
+        # Start new regular week when we've reached the week length
+        elsif !in_deload_week && day_counter == week_length && index != first_deload_index
+          should_start_new_week = true
+          day_counter = 0
+        end
+        
+        if should_start_new_week
+          week_number += 1
+          week = { week_number: week_number, days: [], is_deload: in_deload_week }
+          weeks << week
+        elsif weeks.empty?
+          week = { week_number: week_number, days: [], is_deload: is_deload_day }
+          weeks << week
+          in_deload_week = is_deload_day
+        end
+        
+        week = weeks.last
+        
+        # Determine day number within the week
+        if in_deload_week || (first_deload_index && index >= first_deload_index && index <= (last_deload_index || first_deload_index))
+          unless in_deload_week
+            if weeks.last && weeks.last[:is_deload] != true
+              weeks.last[:is_deload] = true
+            end
+            in_deload_week = true
+          end
+          day_counter += 1
+          day_number = day_counter
+        else
+          day_counter += 1
+          day_number = ((day_counter - 1) % week_length) + 1
+        end
+        
         week[:days] << {
           day_number: day_number,
           exercises: exercises.map { |ex| normalize_exercise(ex) }
@@ -162,65 +208,127 @@ module WorkoutPlanParser
       
       weeks
     end
-    
+
     def detect_week_length(training_days, day_groups)
-      # Strategy 1: If we have day groups, use the number of unique templates as week length
-      if day_groups.any?
-        unique_templates = day_groups.size
-        Rails.logger.info "WorkoutPlanParser::Assembler: Found #{unique_templates} unique day templates"
+      # First, try to detect from day labels (Day 1, Day 2, etc.)
+      day_labels = training_days.map { |day| day[:day_label] || day['day_label'] }.compact
+      
+      # Extract day numbers from labels
+      day_numbers = day_labels.map do |label|
+        match = label.to_s.match(/Day\s+(\d+)/i)
+        match ? match[1].to_i : nil
+      end.compact
+      
+      # If we have day numbers, find the pattern
+      if day_numbers.any?
+        # Find the highest day number before it repeats
+        max_day = day_numbers.max
+        if max_day && max_day > 0
+          # Check if it's a common split length (3, 4, 5, 6 days)
+          if [3, 4, 5, 6].include?(max_day)
+            Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length from day labels: #{max_day}"
+            return max_day
+          end
+        end
         
-        # If we have a reasonable number of unique templates (3-7), use it as week length
-        # This is the most reliable indicator - if we have 4 unique day patterns, it's likely a 4-day program
-        if unique_templates >= 3 && unique_templates <= 7
-          # Verify by checking if we have at least one full cycle
-          if training_days.size >= unique_templates
-            # Optionally verify pattern repetition if we have enough data
-            if training_days.size >= unique_templates * 2
-              first_week = training_days[0...unique_templates]
-              second_week = training_days[unique_templates...unique_templates * 2]
-              
-              if weeks_similar?(first_week, second_week)
-                Rails.logger.info "WorkoutPlanParser::Assembler: Verified #{unique_templates}-day pattern with repetition"
-                return unique_templates
-              end
+        # Look for repeating patterns
+        # If we see Day 1, Day 2, Day 3, Day 4, then Day 1 again, that's a 4-day split
+        seen_days = []
+        day_numbers.each do |day_num|
+          if seen_days.include?(day_num) && seen_days.last != day_num
+            # Found a repeat - the length is the number of unique days before the repeat
+            week_length = seen_days.size
+            if week_length >= 3 && week_length <= 7
+              Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length from pattern: #{week_length}"
+              return week_length
             end
-            
-            # Even without verification, if we have unique templates, trust it
-            Rails.logger.info "WorkoutPlanParser::Assembler: Using #{unique_templates} unique templates as week length"
-            return unique_templates
           end
+          seen_days << day_num
         end
       end
       
-      # Strategy 2: Look for common patterns (4, 3, 5, 6, 7 days per week)
-      # Check 4 first since it's common for training programs
-      [4, 3, 5, 6, 7].each do |candidate_length|
-        if training_days.size >= candidate_length * 2
-          first_week = training_days[0...candidate_length]
-          second_week = training_days[candidate_length...candidate_length * 2]
+      # Fallback: analyze day groups to find repeating patterns
+      if day_groups.any?
+        # Count unique day groups
+        unique_groups = day_groups.uniq { |g| g[:exercises] || g['exercises'] }
+        
+        # If we have a small number of unique groups, that might be the week length
+        if unique_groups.size >= 3 && unique_groups.size <= 6
+          Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length from day groups: #{unique_groups.size}"
+          return unique_groups.size
+        end
+        
+        # Look for repeating patterns in day groups
+        group_pattern = []
+        day_groups.each do |group|
+          group_key = (group[:exercises] || group['exercises'] || []).map { |e| e[:name] || e['name'] }.join('|')
           
-          if weeks_similar?(first_week, second_week)
-            Rails.logger.info "WorkoutPlanParser::Assembler: Detected pattern repetition at length #{candidate_length}"
-            return candidate_length
+          if group_pattern.include?(group_key) && group_pattern.last != group_key
+            # Found a repeat
+            week_length = group_pattern.size
+            if week_length >= 3 && week_length <= 7
+              Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length from group pattern: #{week_length}"
+              return week_length
+            end
           end
+          group_pattern << group_key
         end
       end
       
-      # Strategy 3: Default to total days if small, or 7 if large
-      if training_days.size <= 7
-        training_days.size
-      else
-        7 # Default fallback
+      # Final fallback: analyze training days for repeating exercise patterns
+      if training_days.size >= 4
+        # Look for the first repeat of exercise patterns
+        seen_patterns = []
+        training_days.each do |day|
+          exercises = day[:exercises] || day['exercises'] || []
+          pattern_key = exercises.map { |e| e[:name] || e['name'] }.join('|')
+          
+          if seen_patterns.include?(pattern_key) && seen_patterns.last != pattern_key
+            week_length = seen_patterns.size
+            if week_length >= 3 && week_length <= 7
+              Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length from exercise pattern: #{week_length}"
+              return week_length
+            end
+          end
+          seen_patterns << pattern_key
+        end
+        
+        # If we have a multiple of 4 days, likely a 4-day split
+        if training_days.size % 4 == 0 && training_days.size >= 8
+          Rails.logger.info "WorkoutPlanParser::Assembler: Detected week length from total days (multiple of 4): 4"
+          return 4
+        end
       end
+      
+      # Default to 4 days if we can't determine (common split)
+      Rails.logger.warn "WorkoutPlanParser::Assembler: Could not detect week length, defaulting to 4"
+      4
     end
     
     def weeks_similar?(week1, week2)
       return false if week1.size != week2.size
       
-      # Compare exercise names in each day
+      # Compare exercise names in each day - allow for some variation
       week1.each_with_index.all? do |day1, index|
         day2 = week2[index]
-        days_similar?(day1, day2)
+        
+        # Get exercise names
+        ex1 = (day1[:exercises] || day1['exercises'] || [])
+        ex2 = (day2[:exercises] || day2['exercises'] || [])
+        
+        ex1_names = ex1.map { |e| normalize_exercise_name(e[:name] || e['name']) }.reject(&:blank?).sort
+        ex2_names = ex2.map { |e| normalize_exercise_name(e[:name] || e['name']) }.reject(&:blank?).sort
+        
+        # Allow match if at least 80% of exercises match (handles minor variations)
+        if ex1_names.size == ex2_names.size && ex1_names.size > 0
+          matches = (ex1_names & ex2_names).size
+          similarity = matches.to_f / ex1_names.size
+          similarity >= 0.8
+        else
+          # If sizes differ, check if core exercises match
+          common = ex1_names & ex2_names
+          common.size >= [ex1_names.size, ex2_names.size].min * 0.7
+        end
       end
     end
 
@@ -239,16 +347,30 @@ module WorkoutPlanParser
       reps = parse_reps(reps_val)
       weight = parse_weight(weight_val)
       
-      # Preserve RIR if present, otherwise use RPE
-      # Only convert RIR to RPE if RPE is explicitly provided or RIR is not present
-      final_rir = rir_val
-      final_rpe = if rpe_val
-        rpe_val
-      elsif rir_val
-        # If RIR is present but no RPE, keep RIR and don't convert
+      # Convert RIR and RPE to floats, preserving decimals
+      # Handle strings, numbers, and nil values
+      final_rir = if rir_val.nil?
         nil
+      elsif rir_val.is_a?(String)
+        # Convert string to float, preserving decimals
+        rir_val.to_f
+      elsif rir_val.is_a?(Numeric)
+        # Already numeric, convert to float to preserve decimals
+        rir_val.to_f
       else
+        rir_val.to_f
+      end
+      
+      final_rpe = if rpe_val.nil?
         nil
+      elsif rpe_val.is_a?(String)
+        # Convert string to float, preserving decimals
+        rpe_val.to_f
+      elsif rpe_val.is_a?(Numeric)
+        # Already numeric, convert to float to preserve decimals
+        rpe_val.to_f
+      else
+        rpe_val.to_f
       end
       
       {
@@ -290,17 +412,29 @@ module WorkoutPlanParser
     def parse_reps(value)
       return { value: 1, min: 1, max: 1 } if value.blank?
       
-      if value.is_a?(Numeric)
-        { value: value.to_i, min: value.to_i, max: value.to_i }
-      elsif value.is_a?(String)
-        # Handle ranges like "6–8" or "6-8"
-        if value.match?(/^\d+\s*[-–]\s*\d+$/)
-          parts = value.split(/[-–]/).map(&:strip).map(&:to_i)
-          { value: parts[0], min: parts[0], max: parts[1] }
+      # Handle "-" or other invalid string values
+      if value.is_a?(String)
+        # Remove whitespace and check for invalid values
+        cleaned = value.strip
+        return { value: 1, min: 1, max: 1 } if cleaned.empty? || cleaned == "-" || cleaned.downcase == "null"
+        
+        # Handle ranges like "6–8" or "6-8" or "10 to 12"
+        if cleaned.match?(/^\d+\s*(?:[-–]|to)\s*\d+$/i)
+          parts = cleaned.split(/[-–]|to/i).map(&:strip).map(&:to_i)
+          min_val = parts[0] > 0 ? parts[0] : 1
+          max_val = parts[1] > 0 ? parts[1] : min_val
+          { value: min_val, min: min_val, max: max_val }
         else
-          num = value.to_i
+          num = cleaned.to_i
+          # Ensure reps is always at least 1
+          num = 1 if num <= 0
           { value: num, min: num, max: num }
         end
+      elsif value.is_a?(Numeric)
+        parsed_value = value.to_i
+        # Ensure reps is always at least 1
+        parsed_value = 1 if parsed_value <= 0
+        { value: parsed_value, min: parsed_value, max: parsed_value }
       else
         { value: 1, min: 1, max: 1 }
       end
@@ -316,15 +450,33 @@ module WorkoutPlanParser
       return { value: nil, unit: unit } if raw.blank?
       
       # Try to extract numeric value from raw string
-      # This is a simple implementation - can be enhanced
-      numbers = raw.scan(/\d+(?:\.\d+)?/).map(&:to_f)
+      # Handle ranges like "50 to 52.5" or "50-52.5" or single values
+      raw_clean = raw.to_s.strip
       
-      if numbers.size >= 2
-        { value: numbers[1], min: numbers[0], max: numbers[1], unit: unit }
-      elsif numbers.size == 1
-        { value: numbers[0], min: numbers[0], max: numbers[0], unit: unit }
+      # Check for range patterns first
+      if raw_clean.match?(/^\d+(?:\.\d+)?\s*(?:to|[-–])\s*(\d+(?:\.\d+)?)$/i)
+        # Range format: "50 to 52.5" or "50-52.5"
+        numbers = raw_clean.scan(/\d+(?:\.\d+)?/).map(&:to_f)
+        if numbers.size >= 2
+          { value: numbers[1], min: numbers[0], max: numbers[1], unit: unit }
+        elsif numbers.size == 1
+          { value: numbers[0], min: numbers[0], max: numbers[0], unit: unit }
+        else
+          { value: nil, unit: unit }
+        end
       else
-        { value: nil, unit: unit }
+        # Single value or multiple numbers
+        numbers = raw_clean.scan(/\d+(?:\.\d+)?/).map(&:to_f)
+        
+        if numbers.size >= 2
+          # Use the larger value as target, smaller as min
+          min_val, max_val = numbers.minmax
+          { value: max_val, min: min_val, max: max_val, unit: unit }
+        elsif numbers.size == 1
+          { value: numbers[0], min: numbers[0], max: numbers[0], unit: unit }
+        else
+          { value: nil, unit: unit }
+        end
       end
     end
 

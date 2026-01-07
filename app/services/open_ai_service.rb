@@ -12,9 +12,16 @@ class OpenAIService
     raise 'OPENAI_API_KEY environment variable is not set' if @api_key.blank?
   end
 
-  def process_workout_plan_file(file_content, filename, file_type, progress_tracker: nil)
-    # Convert file to text (for PDFs, we'll need to extract text first)
+  def process_workout_plan_file(file_content, filename, file_type, progress_tracker: nil, chat_context: [])
+    # Convert file to text
     text_content = extract_text_from_file(file_content, file_type)
+    
+    # If chat context exists, prepend it to the processing
+    if chat_context.any?
+      # Add chat context as instructions for processing
+      context_summary = chat_context.map { |m| "#{m[:role] || m['role']}: #{m[:content] || m['content']}" }.join("\n")
+      text_content = "User Instructions:\n#{context_summary}\n\n---\n\nOriginal Document:\n#{text_content}"
+    end
     
     # Use new 3-stage pipeline
     process_with_pipeline(text_content, progress_tracker: progress_tracker)
@@ -293,7 +300,7 @@ class OpenAIService
     batch_input = blocks.map do |block|
       {
         block_id: block[:block_id] || block['block_id'],
-        raw_text: (block[:raw_text_snippet] || block['raw_text_snippet'] || block[:raw_text] || block['raw_text'] || '')&.first(500) # Limit text to reduce tokens
+        raw_text: (block[:raw_text_snippet] || block['raw_text_snippet'] || block[:raw_text] || block['raw_text'] || '')&.first(2000) # Increased from 500 to 2000
       }
     end
 
@@ -342,7 +349,7 @@ class OpenAIService
     batch_input = blocks.map do |block|
       {
         block_id: block[:block_id] || block['block_id'],
-        raw_text: (block[:raw_text_snippet] || block['raw_text_snippet'] || block[:raw_text] || block['raw_text'] || '')&.first(500) # Limit text to reduce tokens
+        raw_text: (block[:raw_text_snippet] || block['raw_text_snippet'] || block[:raw_text] || block['raw_text'] || '')&.first(2000) # Increased from 500 to 2000
       }
     end
 
@@ -395,33 +402,34 @@ class OpenAIService
   end
 
   # Chat message (for ChatGPT-like interface)
-  def chat_message(messages, user_message)
+  def chat_message(messages, user_message, file_text: nil)
     conversation_messages = messages.map do |msg|
       {
         role: msg[:role] || msg['role'],
         content: msg[:content] || msg['content']
       }
     end
-
+  
     conversation_messages << { role: 'user', content: user_message }
-
+  
     system_message = <<~PROMPT
       You are a helpful fitness coach AI assistant. You help users create and manage workout plans.
       Be concise, helpful, and focused on fitness and workout planning.
     PROMPT
-
+  
+    # If file text is provided, add it to the system message or first user message
+    if file_text.present?
+      system_message += "\n\nThe user has uploaded a workout plan file. Here is the content:\n\n#{file_text.first(8000)}"
+      system_message += "\n\nYou can analyze this file and provide feedback, suggestions, or answer questions about it."
+    end
+  
     all_messages = [
       { role: 'system', content: system_message },
       *conversation_messages
     ]
-
+  
     response = call_openai_with_retry(all_messages, temperature: 0.7, top_p: 0.9)
     response
-  end
-
-  # Call OpenAI with messages (for direct API calls)
-  def call_openai_with_messages(messages, model: 'gpt-4o-mini', temperature: 0.7, top_p: 0.9)
-    call_openai_with_retry(messages, model: model, temperature: temperature, top_p: top_p)
   end
 end
 
