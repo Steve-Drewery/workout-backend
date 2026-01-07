@@ -329,10 +329,10 @@ class OpenAIService
     json_match = response.match(/\{[\s\S]*\}/)
     if json_match
       parsed = JSON.parse(json_match[0])
-      parsed['blocks'] || []
+      { "blocks" => (parsed['blocks'] || []) }  # Return hash with "blocks" key
     else
       Rails.logger.error "No JSON found in batch training day response: #{response[0..500]}"
-      []
+      { "blocks" => [] }  # Return hash with empty array
     end
   end
 
@@ -387,10 +387,10 @@ class OpenAIService
     json_match = response.match(/\{[\s\S]*\}/)
     if json_match
       parsed = JSON.parse(json_match[0])
-      parsed['blocks'] || []
+      { "blocks" => (parsed['blocks'] || []) }  # Return hash with "blocks" key
     else
       Rails.logger.error "No JSON found in batch notes response: #{response[0..500]}"
-      []
+      { "blocks" => [] }  # Return hash with empty array
     end
   end
 
@@ -424,6 +424,7 @@ class OpenAIService
     call_openai_with_retry(messages, model: model, temperature: temperature, top_p: top_p)
   end
 end
+
 
 
 
