@@ -26,6 +26,11 @@ module WorkoutPlanParser
       CRITICAL: Weight column contains weight values (numbers with units like "kg" or ranges like "50 to 52.5").
       RIR/RPE column contains intensity values (single numbers like "2", "1.5", "8", "9.5").
       Do NOT confuse RIR/RPE values with weight values. If a number appears in the RIR/RPE column, it goes in "rir", NOT in "weight".
+      
+      VERY IMPORTANT - Empty RIR/RPE cells:
+      - If the RIR/RPE column is BLANK or EMPTY in the source, use "null" (NOT "0")
+      - Only use "0" if the source explicitly shows "0" in the RIR/RPE column
+      - Empty cells should be "null", not "0" or any other default value
 
       Format:
       {
@@ -388,7 +393,18 @@ module WorkoutPlanParser
           raw: weight_raw,
           unit: weight_raw&.match?(/kg|lbs/i) ? weight_raw[/(kg|lbs)/i] : nil
         },
-        rir: rir_raw&.to_f,
+        rir: if rir_raw.present?
+          rir_str = rir_raw.to_s.strip
+          # Check if it's empty/null indicators
+          if rir_str.empty? || rir_str.downcase == "null" || rir_str == "-"
+            nil
+          else
+            # Convert to float - this includes "0" which is valid (to failure)
+            rir_str.to_f
+          end
+        else
+          nil
+        end,
         rpe: nil,
         notes: notes_array
         }

@@ -352,25 +352,37 @@ module WorkoutPlanParser
       final_rir = if rir_val.nil?
         nil
       elsif rir_val.is_a?(String)
-        # Convert string to float, preserving decimals
-        rir_val.to_f
+        # Check if string is blank or represents empty/null
+        cleaned = rir_val.strip
+        if cleaned.empty? || cleaned.downcase == "null" || cleaned == "-"
+          nil
+        else
+          # Convert string to float, preserving decimals
+          rir_val.to_f
+        end
       elsif rir_val.is_a?(Numeric)
         # Already numeric, convert to float to preserve decimals
         rir_val.to_f
       else
-        rir_val.to_f
+        nil
       end
       
       final_rpe = if rpe_val.nil?
         nil
       elsif rpe_val.is_a?(String)
-        # Convert string to float, preserving decimals
-        rpe_val.to_f
+        # Check if string is blank or represents empty/null
+        cleaned = rpe_val.strip
+        if cleaned.empty? || cleaned.downcase == "null" || cleaned == "-"
+          nil
+        else
+          # Convert string to float, preserving decimals
+          rpe_val.to_f
+        end
       elsif rpe_val.is_a?(Numeric)
         # Already numeric, convert to float to preserve decimals
         rpe_val.to_f
       else
-        rpe_val.to_f
+        nil
       end
       
       {
