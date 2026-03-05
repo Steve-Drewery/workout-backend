@@ -1,0 +1,4442 @@
+{
+  "name": "Jacked and Strong",
+  "plan_data": {
+    "weeks": [
+      {
+        "week_number": 1,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 75.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 62.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 75.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 62.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 102.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 87.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 5,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 2,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 65.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 65.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 105.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 8,
+                "rpe": null,
+                "target_weight": 90.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 5,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 3,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 80.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 67.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 80.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 67.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 107.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 92.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 6,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 4,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 82.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 70.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 82.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 70.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Some weeks 1x8 @ 8.5, 1x6 @ 10 RPE"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 110.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 95.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 6,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 4,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 5,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 65.0,
+                "weight_unit": "kg",
+                "notes": "Block 1 - Beginnings Week 5"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 65.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 87.5,
+                "weight_unit": "kg",
+                "notes": "Block 1 W5"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 2,
+                "reps": 1,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 6,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 82.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 70.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 82.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 70.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 110.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 6,
+                "rpe": null,
+                "target_weight": 95.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 1,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 5,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 7,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 85.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 72.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 85.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 72.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 112.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 97.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 1,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 5,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 8,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 87.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 75.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 11,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 4,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 87.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 75.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 4,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 115.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 5,
+                "rpe": null,
+                "target_weight": 100.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 6,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 9,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 90.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 4,
+                "reps": 15,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 90.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 9,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 4,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 117.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 102.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 6,
+                "reps": 9,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 10,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 72.5,
+                "weight_unit": "kg",
+                "notes": "Block 2 - Building Size Week 5"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 72.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 95.0,
+                "weight_unit": "kg",
+                "notes": "Block 2 W5"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 2,
+                "reps": 1,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 11,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 90.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 1,
+                "reps": 6,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 90.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 117.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 102.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 5,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 12,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 92.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 80.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 92.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 80.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 120.0,
+                "weight_unit": "kg",
+                "notes": "Block 3 W2"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 4,
+                "rpe": null,
+                "target_weight": 105.0,
+                "weight_unit": "kg",
+                "notes": "Block 3 W2"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 5,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 13,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 95.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 82.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 95.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 82.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 4,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 122.5,
+                "weight_unit": "kg",
+                "notes": "Block 3 W3"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 107.5,
+                "weight_unit": "kg",
+                "notes": "Block 3 W3"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 4,
+                "reps": 6,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 6,
+                "reps": 6,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 4,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 14,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 97.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 85.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 3,
+                "reps": 6,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 97.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bench",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 85.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 4,
+                "reps": 15,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 125.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 110.0,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 4,
+                "reps": 6,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 4,
+                "reps": 12,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 3,
+                "reps": 1,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 6,
+                "reps": 6,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 4,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 3,
+                "reps": 15,
+                "rpe": 9,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 3,
+                "reps": 8,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 10,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "AMRAP where prescribed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "week_number": 15,
+        "days": [
+          {
+            "day_number": 1,
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg",
+                "notes": "Block 3 - Jacked and Strong Week 5"
+              },
+              {
+                "name": "Hack Squat",
+                "sets": 2,
+                "reps": 6,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Barbell Hip Thrust",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "FFE Split Squat",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Leg Leg Extensions",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Suitcase Carry",
+                "sets": 3,
+                "reps": 1,
+                "rpe": null,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Distance: 30m"
+              }
+            ]
+          },
+          {
+            "day_number": 2,
+            "exercises": [
+              {
+                "name": "Bench",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 77.5,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Incline DB Chest Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Chest Press",
+                "sets": 2,
+                "reps": 6,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Dips",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 3,
+            "exercises": [
+              {
+                "name": "DB Pullover",
+                "sets": 3,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Single Arm Row",
+                "sets": 2,
+                "reps": 6,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lat Pulldown",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Rear Delt Flye",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "EZ Bar Curl",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Bayesian Curl",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 4,
+            "exercises": [
+              {
+                "name": "Deadlift",
+                "sets": 3,
+                "reps": 3,
+                "rpe": null,
+                "target_weight": 100.0,
+                "weight_unit": "kg",
+                "notes": "Block 3 W5"
+              },
+              {
+                "name": "Leg Press",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hatfield Lunges",
+                "sets": 2,
+                "reps": 6,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "GHR",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Glute-Ham Raise"
+              },
+              {
+                "name": "Copenhagen Planks",
+                "sets": 2,
+                "reps": 1,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg",
+                "notes": "Time: 15-20 sec"
+              },
+              {
+                "name": "Kneeling Cable Crunches",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          },
+          {
+            "day_number": 5,
+            "exercises": [
+              {
+                "name": "Barbell Overhead Press",
+                "sets": 3,
+                "reps": 6,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Lateral Raise",
+                "sets": 3,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Machine Row",
+                "sets": 2,
+                "reps": 10,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Chest Flyes",
+                "sets": 2,
+                "reps": 15,
+                "rpe": 6,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Hammer Curls",
+                "sets": 2,
+                "reps": 8,
+                "rpe": 7,
+                "target_weight": null,
+                "weight_unit": "kg"
+              },
+              {
+                "name": "Overhead Tricep Extension",
+                "sets": 2,
+                "reps": 12,
+                "rpe": 8,
+                "target_weight": null,
+                "weight_unit": "kg"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

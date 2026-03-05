@@ -39,8 +39,8 @@ module WorkoutPlanSerializer
   def serialize_workout_day(day, week_names)
     {
       id: day.id,
-      day_number: day.day_number,
-      week_number: day.week_number,
+      day_number: day.day_number.to_i,
+      week_number: day.week_number.to_i,
       week_name: week_names[day.week_number],
       exercises: day.exercises.map { |exercise| serialize_exercise(exercise) }
     }
